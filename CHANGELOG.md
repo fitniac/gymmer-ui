@@ -3,6 +3,14 @@
 Tags are what consumers pin; this file says what each one is for, and which
 ones not to.
 
+## v0.7.8
+
+`GmSheetShell` as a bottom sheet (`sheet`, and `adaptive` below its panel
+width) is a centred 640px column from 768px (`--breakpoint-tab`); a phone keeps
+the full width. Before, it spanned the whole window at every width — on a
+desktop the app's Train sheet drew a 1940px Start bar (Igor, 2026-12-05).
+Every bottom sheet on the shell gets it. Dialogs and panels are unchanged.
+
 ## v0.6.10
 
 `GmSheetShell`'s panel (`panel`, and `adaptive` from 1200px) pads its top by
