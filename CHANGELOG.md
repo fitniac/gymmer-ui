@@ -3,6 +3,15 @@
 Tags are what consumers pin; this file says what each one is for, and which
 ones not to.
 
+## v0.7.9
+
+`text-2xs` and `text-xs` carry no letter-spacing (`normal`, was 0.22em and
+0.2em). Tailwind v4 puts a size's tracking on every element using it, so every
+line of words at 10–11px was spaced out — the "wide second lines" of the
+build-25 TestFlight review (Igor, 2026-12-05). Uppercase labels name their own
+tracking where they are drawn and do not change; a consumer label that relied
+on the default needs `tracking-[…]` of its own.
+
 ## v0.7.8
 
 `GmSheetShell` as a bottom sheet (`sheet`, and `adaptive` below its panel
