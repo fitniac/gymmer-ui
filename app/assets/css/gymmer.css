@@ -79,12 +79,20 @@
   --font-sans: var(--gm-font-ui);
   --font-quote: var(--gm-font-quote);
 
+  /* No letter-spacing on the two small sizes. Tailwind v4 puts a size's
+     letter-spacing on EVERY element using it, and these carried 0.22em /
+     0.2em, drawn for uppercase micro-labels — so every line of WORDS at these
+     sizes inherited it: in gymmer-nuxt, 46 sub-lines (exercise meta, set
+     units, coach rows, dates) read as spaced-out ransom notes, the "wide
+     second lines" of the build-25 TestFlight review (Igor, 2026-12-05).
+     Labels name their tracking where they are drawn (`uppercase
+     tracking-[.14em]`); text-tracking.test.mjs keeps this at zero. */
   --text-2xs: 10px;
   --text-2xs--line-height: 1.4;
-  --text-2xs--letter-spacing: 0.22em;
+  --text-2xs--letter-spacing: normal;
   --text-xs: 11px;
   --text-xs--line-height: 1.4;
-  --text-xs--letter-spacing: 0.2em;
+  --text-xs--letter-spacing: normal;
   --text-sm: 12px;
   --text-sm--line-height: 1.5;
   --text-base: 15px;
