@@ -26,6 +26,14 @@
  * `data-variant="panel"`, rounded the right corners and measured 1440px wide,
  * which the geometry guard caught on the first run against it.
  *
+ * A bottom sheet is full width on a phone and a centred 640px column from
+ * 768px (`--breakpoint-tab`). Before v0.7.8 it spanned the whole window at
+ * every width: on a 2000px desktop the Train sheet drew a "3×10" two metres
+ * from the exercise it belonged to, and its Start button was a 1940px bar.
+ * 640 holds the widest sheet content in the app (exercise rows with a
+ * trailing value) without a line that long. `adaptive` is unaffected: from
+ * 768 it is the right-hand panel, not a bottom sheet.
+ *
  * ## The three things v0.6.0 added, and why they are here rather than in an app
  *
  * `adaptive`, the sticky footer and swipe-to-dismiss were the reasons the
@@ -377,7 +385,7 @@ function onPointerCancel() {
       ? 'ml-auto h-full max-h-none w-full max-w-[420px] sm:w-[92vw]'
       : isPanel
         ? 'ml-auto h-full max-h-none w-[480px]'
-        : (isBottom ? 'mt-auto w-full max-w-none' : 'm-auto w-full max-w-[min(92vw,420px)]')"
+        : (isBottom ? 'mx-auto mt-auto w-full max-w-none tab:max-w-[640px]' : 'm-auto w-full max-w-[min(92vw,420px)]')"
     :aria-label="title"
     :data-variant="isPanel ? 'panel' : variant"
     data-testid="gm-sheet"
